@@ -51,26 +51,24 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <a href="#inquilinos">Consultar la guía para inquilinos ↓</a>
       <section id="confianza">
         <h2>La reputación se gana, no se compra.</h2>
         <p>
           Un voto por persona y reporte. Las aportaciones requieren
           corroboración independiente y revisión humana para ganar reputación.
-          Los reportes duran 14 días, o hasta 20 para colaboradores con
-          trayectoria verificada.
+          Con las reglas iniciales, los reportes duran 14 días, o hasta 20 para
+          colaboradores con trayectoria verificada.
         </p>
         <dl>
           {[
             ["Negro", "Sin consenso."],
             ["Verde", "Predominan las confirmaciones."],
             ["Amarillo", "Predominan las señales de posible fraude."],
-            [
-              "Gris",
-              "Al menos dos personas indican que ya no está disponible.",
-            ],
+            ["Gris", "Hay señales de que ya no está disponible."],
             [
               "Rojo",
-              "Tres alertas de fraude retiran el reporte del mapa para revisión. Una alerta no demuestra culpabilidad.",
+              "Con las reglas iniciales, tres alertas de fraude retiran el reporte del mapa para revisión. Una alerta no demuestra culpabilidad.",
             ],
           ].map(([term, desc]) => (
             <div key={term}>
@@ -87,6 +85,56 @@ export default function Home() {
             intermedia contratos ni garantiza la seguridad de un anuncio.
           </p>
         </aside>
+      </section>
+      <section id="inquilinos" aria-labelledby="guia">
+        <small>Guía práctica · CDMX</small>
+        <h2 id="guia">Antes de rentar, pregunta y guarda evidencia.</h2>
+        <p>
+          Esta guía te ayuda a preparar una consulta sobre tus derechos como
+          inquilino. No determina si una renta o un aumento son legales.
+        </p>
+        <details>
+          <summary>Antes de firmar</summary>
+          <p>
+            Visita la vivienda. Pregunta quién puede firmar y cómo acreditar su
+            autorización. Compara la dirección con el contrato. Pide tiempo para
+            leerlo, una copia y aclaraciones por escrito sobre renta, depósito,
+            mantenimiento, duración y forma de terminarlo.
+          </p>
+        </details>
+        <details>
+          <summary>Al recibir las llaves</summary>
+          <p>
+            Anota el estado del inmueble, medidores, llaves y fallas. Acuerda
+            con la otra parte un inventario fechado. Guarda los recibos y una
+            copia de cada acuerdo en un lugar privado.
+          </p>
+        </details>
+        <details>
+          <summary>Si te anuncian un aumento o piden que salgas</summary>
+          <p>
+            Guarda la comunicación, fechas, contrato, renovaciones y
+            comprobantes. Pregunta qué regla estaba vigente, qué excepciones
+            aplican y qué plazos debes atender. Si recibes una notificación
+            oficial busca asesoría cuanto antes. No publiques documentos
+            personales en el mapa.
+          </p>
+        </details>
+        <details>
+          <summary>Fuentes para preparar tu consulta</summary>
+          <p>
+            Busca el texto aplicable y sus transitorios en la{" "}
+            <a href="https://data.consejeria.cdmx.gob.mx/">
+              Consejería Jurídica de la CDMX
+            </a>
+            . Consulta el{" "}
+            <a href="https://www.congresocdmx.gob.mx/">
+              Congreso de la Ciudad de México
+            </a>{" "}
+            para distinguir iniciativas y dictámenes. Una noticia de aprobación
+            no basta para conocer la vigencia.
+          </p>
+        </details>
       </section>
       <footer>Se Renta · The Nexus</footer>
     </main>

@@ -142,3 +142,30 @@ footer {
     padding: 32px 0;
   }
 }
+details {
+  padding: 18px 0;
+  border-top: 1px solid #bbc9bf;
+}
+summary {
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 44px;
+}
+:focus-visible {
+  outline: 3px solid #995006;
+  outline-offset: 4px;
+}
+@media (max-width: 380px) {
+  header {
+    flex-wrap: wrap;
+  }
+  h1 {
+    font-size: 34px;
+  }
+  dd {
+    overflow-wrap: anywhere;
+  }
+  aside {
+    padding: 20px;
+  }
+}
