@@ -136,6 +136,33 @@ export default function Home() {
           </p>
         </details>
       </section>
+      <section>
+        <h2>Voces de la comunidad</h2>
+        <p>
+          Experiencias compartidas con autorización. Incluyen situaciones
+          anteriores al piloto.
+        </p>
+        <blockquote>
+          “Llevaba semanas viendo los mismos anuncios falsos en grupos de
+          Facebook. Con este mapa pude ver opciones que apenas habían colgado el
+          letrero en la calle ayer.”
+        </blockquote>
+        <blockquote>
+          “Me robaron $6,000 MXN de depósito en un grupo de Facebook por un depa
+          que ni existía. Si hubiera existido esta app para verificar antes, me
+          habría ahorrado los ahorros de meses.”
+        </blockquote>
+        <blockquote>
+          “Fui a ver un depa que decía &apos;disponible&apos; en un portal grande y
+          resultó que ya estaba rentado hace 1 mes. Aquí la comunidad lo marca
+          gris y ya no pierdes el tiempo.”
+        </blockquote>
+        <blockquote>
+          “Me encanta que yo misma puedo ir subiendo los letreros que veo por mi
+          calle. Es como armar nuestra propia red de vecinos para buscar depa
+          sin inmobiliarias abusivas.”
+        </blockquote>
+      </section>
       <footer>Se Renta · The Nexus</footer>
     </main>
   );
