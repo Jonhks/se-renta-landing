@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SeRentaIcon } from "@/components/icons/SeRentaLogo";
 import ReportDemo from "./report-demo";
+import Contact from "./contact";
 
 const states = [
   ["black", "Negro", "Sin consenso todavía."],
@@ -22,6 +23,8 @@ function getAppUrl() {
 
 export default function Home() {
   const appUrl = getAppUrl();
+  const configuredEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
+  const contactEmail = /^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(configuredEmail) ? configuredEmail : null;
   return (
     <>
       <a className="skip" href="#contenido">Saltar al contenido</a>
@@ -182,10 +185,11 @@ export default function Home() {
           <details><summary>¿Necesito una cuenta?</summary><p>Puedes probar la demostración sin cuenta. El piloto privado exige una cuenta invitada para acceder al mapa y contribuir. El acceso con Google sigue en preparación.</p></details>
           <details><summary>¿Qué puedo publicar o corregir?</summary><p>Marca la ubicación aproximada de un letrero y añade el precio o una descripción. Puedes editar tus avisos; algunas correcciones requieren revisión. No incluyas teléfonos, rostros, documentos ni información personal.</p></details>
           <details><summary>¿Qué pasa si un aviso es falso o está desactualizado?</summary><p>Selecciona la señal que corresponda a lo que observaste. Puedes cambiar o retirar tu voto. Los avisos caducan; si se alcanza el umbral de alertas, se retiran para revisión. Una alerta no es una acusación probada. Las decisiones se pueden apelar.</p></details>
-          <details><summary>¿Cómo llevo Se Renta en mi celular?</summary><p>Abre la aplicación desde tu navegador. En iPhone, usa Compartir y Agregar a inicio en Safari. En Android, abre el menú de Chrome y busca Agregar a pantalla de inicio si está disponible. La instalación completa y las notificaciones push todavía están pendientes de validar.</p>{appUrl && <a className="text-link" href={appUrl}>Abrir la aplicación</a>}</details>
-          <details><summary>¿Cómo reporto un abuso o envío sugerencias?</summary><p>En el piloto, abre Mi comunidad y envía un comentario privado a moderación. Para una alerta sobre un aviso, utiliza los controles de ese aviso. El canal general sin cuenta aún está pendiente.</p>{appUrl && <a className="text-link" href={appUrl + "/#mi-comunidad"}>Ir a Mi comunidad</a>}</details>
+          <details><summary>¿Cómo llevo Se Renta en mi celular?</summary><p>Abre la aplicación desde tu navegador. En iPhone, usa Compartir y Agregar a inicio en Safari. En Android, abre el menú de Chrome y busca Agregar a pantalla de inicio si está disponible. La app está preparada para instalarse cuando el navegador lo permite; el mapa necesita internet. Las notificaciones push aún no están habilitadas.</p>{appUrl && <a className="text-link" href={appUrl}>Abrir la aplicación</a>}</details>
+          <details><summary>¿Cómo reporto un abuso o envío sugerencias?</summary><p>En el piloto, abre Mi comunidad y envía un comentario privado a moderación. Para una alerta sobre un aviso, utiliza los controles de ese aviso. Consulta también nuestra sección de contacto.</p>{appUrl && <a className="text-link" href={appUrl + "/#mi-comunidad"}>Ir a Mi comunidad</a>}</details>
           <details><summary>¿Es un portal de renta o garantiza que no habrá fraude?</summary><p>No. Es una herramienta comunitaria de prevención. No intermediamos rentas, no cobramos depósitos ni garantizamos la veracidad o seguridad de un aviso. Antes de pagar, verifica el inmueble y a quien lo ofrece.</p></details>
         </section>
+        <Contact email={contactEmail} />
         <section className="wrap section end">
           <span className="eyebrow">De la comunidad, para la comunidad</span>
           <h2>Tu aportación puede proteger a otra persona.</h2>
@@ -193,7 +197,7 @@ export default function Home() {
           <a className="button primary" href={appUrl || "#demo"}>{appUrl ? "Entrar al piloto" : "Descubre cómo ayudar"}</a>
         </section>
       </main>
-      <footer className="site-footer wrap"><a className="brand" href="#inicio"><SeRentaIcon size={30} color="#eac565" /> Se Renta.</a><span>De la comunidad, para la comunidad · The Nexus</span><div className="footer-links"><a href="#inquilinos">Guía para inquilinos</a><a href="#preguntas">Preguntas frecuentes</a>{appUrl && <a href={appUrl}>Abrir app</a>}</div></footer>
+      <footer className="site-footer wrap"><a className="brand" href="#inicio"><SeRentaIcon size={30} color="#eac565" /> Se Renta.</a><span>De la comunidad, para la comunidad · The Nexus</span><div className="footer-links"><a href="#inquilinos">Guía para inquilinos</a><a href="#preguntas">Preguntas frecuentes</a><a href="#contacto">Contacto</a><a href="/terminos">Términos (borrador)</a><a href="/privacidad">Privacidad (borrador)</a>{appUrl && <a href={appUrl}>Abrir app</a>}</div></footer>
     </>
   );
 }

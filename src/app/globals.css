@@ -181,3 +181,15 @@ details a { font-weight:700; }
 .community-note { margin:20px 0 0; }
 .footer-links { display:flex; flex-wrap:wrap; gap:14px; }
 @media(max-width:760px) { .app-after-demo .button { width:100%; } .hero-actions .button { width:100%; } }
+
+.legal-page { max-width:800px; }
+.legal-page > .eyebrow { display:block; margin-top:24px; }
+.legal-page h1 { font-size:clamp(36px,6vw,60px); }
+.legal-page h2 { font-size:24px; margin:28px 0 12px; }
+.legal-page p,.legal-page li { line-height:1.65; }
+.legal-notice { background:var(--sage); border:1px solid var(--line); border-radius:14px; padding:16px; }
+.contact-form { display:grid; gap:10px; max-width:650px; margin:20px 0; }
+.contact-form label { font-weight:700; }
+.contact-form select,.contact-form textarea { width:100%; border:1px solid var(--line); border-radius:10px; padding:12px; background:var(--white); color:var(--ink); font:inherit; }
+.contact-form button { justify-self:start; }
+.contact-form [role=status]:empty { display:none; }
