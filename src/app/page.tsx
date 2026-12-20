@@ -10,7 +10,18 @@ const states = [
   ["red", "Rojo", "Retirado del mapa para revisión tras alcanzar el umbral inicial de alertas."],
 ];
 
+// Only an explicitly configured HTTPS URL can send users to the app.
+function getAppUrl() {
+  try {
+    const url = new URL(process.env.NEXT_PUBLIC_APP_URL || "");
+    return url.protocol === "https:" && !url.username && !url.password && !url.search && !url.hash && url.pathname === "/" ? url.origin : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function Home() {
+  const appUrl = getAppUrl();
   return (
     <>
       <a className="skip" href="#contenido">Saltar al contenido</a>
@@ -23,7 +34,7 @@ export default function Home() {
           <a href="#confianza">Confianza</a>
           <a href="#inquilinos">Guía</a>
         </nav>
-        <a className="nav-cta" href="#demo">Ver demostración</a>
+        <a className="nav-cta" href={appUrl || "#demo"}>{appUrl ? "Entrar a Se Renta" : "Ver demostración"}</a>
       </header>
       <main id="contenido">
         <section className="hero wrap" id="inicio">
@@ -32,10 +43,11 @@ export default function Home() {
             <h1>Prevenir fraudes de renta <em>es tarea de todos.</em></h1>
             <p>Una red comunitaria para prevenir fraudes de renta: crea nuevos avisos de lo que observas, valida los que ya existen y comparte señales de riesgo antes de que alguien entregue dinero.</p>
             <div className="hero-actions">
-              <a className="button primary" href="#demo">Aprende a crear y validar avisos <span aria-hidden="true">↘</span></a>
-              <a className="text-link" href="#como-funciona">Cómo puedes ayudar</a>
+              {appUrl && <a className="button primary" href={appUrl}>Consultar avisos <span aria-hidden="true">↗</span></a>}
+              {appUrl && <a className="button secondary" href={appUrl + "/#crear-aviso"}>Crear un aviso</a>}
+              <a className={appUrl ? "text-link" : "button primary"} href="#demo">Ver cómo funciona <span aria-hidden="true">↘</span></a>
             </div>
-            <p className="hero-note">Piloto privado en CDMX · No somos un portal inmobiliario.</p>
+            <p className="hero-note">Piloto privado en CDMX · Acceso por invitación. La demostración no requiere cuenta.</p>
           </div>
           <figure className="hero-photo">
             <Image src="/images/calle-cdmx.webp" alt="Escena ilustrativa de una calle residencial en Ciudad de México con un letrero de renta" width={1100} height={825} priority sizes="(max-width: 760px) 100vw, 50vw" />
@@ -62,6 +74,7 @@ export default function Home() {
             <p>Practica cómo crear tu propio aviso en el mapa, cómo la comunidad lo valida y qué ocurre si aparecen señales de posible fraude.</p>
           </div>
           <ReportDemo />
+          {appUrl && <div className="app-after-demo"><p>¿Listo para contribuir? En el piloto necesitarás una cuenta autorizada.</p><a className="button primary" href={appUrl}>Ir a la aplicación <span aria-hidden="true">↗</span></a></div>}
         </section>
         <section className="trust-band" id="confianza">
           <div className="wrap section trust-grid">
@@ -71,7 +84,8 @@ export default function Home() {
               <p>No premiamos publicar por publicar. Las aportaciones necesitan corroboración independiente y revisión humana para recibir reconocimiento.</p>
               <ul className="trust-checks">
                 <li>Un voto por persona y reporte.</li>
-                <li>Sin puntos solo por volumen de publicaciones.</li>
+                <li>Sin puntos solo por volumen de publicaciones ni autovotos.</li>
+                <li>Reconocimiento público opcional, con alias.</li>
                 <li>Alertas, revisión y derecho a apelar.</li>
                 <li>Vigencia inicial de 14 días o hasta 20 con trayectoria verificada.</li>
               </ul>
@@ -82,6 +96,18 @@ export default function Home() {
               <p className="legend-note">Una alerta no demuestra fraude. Una confirmación no garantiza que la vivienda sea segura ni que siga disponible.</p>
             </div>
           </div>
+        </section>
+        <section className="wrap section community-details" id="comunidad">
+          <div className="section-heading">
+            <div><span className="eyebrow">Compromiso comunitario</span><h2>Una comunidad que cuida y reconoce.</h2></div>
+            <p>Buscar dónde vivir no debería significar arriesgar tu dinero. El valor de Se Renta está en observar, corroborar y ayudar a otras personas.</p>
+          </div>
+          <div className="step-grid">
+            <article><h3>Primera huella</h3><p>Reconocimiento por empezar a contribuir con información corroborada.</p></article>
+            <article><h3>Guía de barrio</h3><p>Reconocimiento por construir una trayectoria de aportaciones de calidad.</p></article>
+            <article><h3>Referente comunitario</h3><p>Reconocimiento por una trayectoria sostenida. Las insignias y puntos pueden retirarse si cambia la evidencia.</p></article>
+          </div>
+          <p className="community-note">Participar públicamente en los reconocimientos es voluntario. Nuestro compromiso es no vender tus datos personales. No publiques datos privados de otras personas.</p>
         </section>
         <section className="wrap safety" aria-labelledby="safety-title">
           <span className="safety-mark" aria-hidden="true">!</span>
@@ -150,14 +176,24 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <section className="wrap section guide" id="preguntas" aria-labelledby="preguntas-title">
+          <span className="eyebrow">Participar con responsabilidad</span>
+          <h2 id="preguntas-title">Preguntas frecuentes</h2>
+          <details><summary>¿Necesito una cuenta?</summary><p>Puedes probar la demostración sin cuenta. El piloto privado exige una cuenta invitada para acceder al mapa y contribuir. El acceso con Google sigue en preparación.</p></details>
+          <details><summary>¿Qué puedo publicar o corregir?</summary><p>Marca la ubicación aproximada de un letrero y añade el precio o una descripción. Puedes editar tus avisos; algunas correcciones requieren revisión. No incluyas teléfonos, rostros, documentos ni información personal.</p></details>
+          <details><summary>¿Qué pasa si un aviso es falso o está desactualizado?</summary><p>Selecciona la señal que corresponda a lo que observaste. Puedes cambiar o retirar tu voto. Los avisos caducan; si se alcanza el umbral de alertas, se retiran para revisión. Una alerta no es una acusación probada. Las decisiones se pueden apelar.</p></details>
+          <details><summary>¿Cómo llevo Se Renta en mi celular?</summary><p>Abre la aplicación desde tu navegador. En iPhone, usa Compartir y Agregar a inicio en Safari. En Android, abre el menú de Chrome y busca Agregar a pantalla de inicio si está disponible. La instalación completa y las notificaciones push todavía están pendientes de validar.</p>{appUrl && <a className="text-link" href={appUrl}>Abrir la aplicación</a>}</details>
+          <details><summary>¿Cómo reporto un abuso o envío sugerencias?</summary><p>En el piloto, abre Mi comunidad y envía un comentario privado a moderación. Para una alerta sobre un aviso, utiliza los controles de ese aviso. El canal general sin cuenta aún está pendiente.</p>{appUrl && <a className="text-link" href={appUrl + "/#mi-comunidad"}>Ir a Mi comunidad</a>}</details>
+          <details><summary>¿Es un portal de renta o garantiza que no habrá fraude?</summary><p>No. Es una herramienta comunitaria de prevención. No intermediamos rentas, no cobramos depósitos ni garantizamos la veracidad o seguridad de un aviso. Antes de pagar, verifica el inmueble y a quien lo ofrece.</p></details>
+        </section>
         <section className="wrap section end">
           <span className="eyebrow">De la comunidad, para la comunidad</span>
           <h2>Tu aportación puede proteger a otra persona.</h2>
           <p>Estamos preparando el piloto en CDMX. Conoce cómo ayudar a prevenir engaños sin acusar a nadie sin evidencia.</p>
-          <a className="button primary" href="#demo">Descubre cómo ayudar</a>
+          <a className="button primary" href={appUrl || "#demo"}>{appUrl ? "Entrar al piloto" : "Descubre cómo ayudar"}</a>
         </section>
       </main>
-      <footer className="site-footer wrap"><a className="brand" href="#inicio"><SeRentaIcon size={30} color="#eac565" /> Se Renta.</a><span>De la comunidad, para la comunidad · The Nexus</span><a href="#inquilinos">Guía para inquilinos</a></footer>
+      <footer className="site-footer wrap"><a className="brand" href="#inicio"><SeRentaIcon size={30} color="#eac565" /> Se Renta.</a><span>De la comunidad, para la comunidad · The Nexus</span><div className="footer-links"><a href="#inquilinos">Guía para inquilinos</a><a href="#preguntas">Preguntas frecuentes</a>{appUrl && <a href={appUrl}>Abrir app</a>}</div></footer>
     </>
   );
 }

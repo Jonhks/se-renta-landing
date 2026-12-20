@@ -174,3 +174,10 @@ details a { font-weight:700; }
 .demo-map-select[aria-pressed=true] { background:var(--deep); color:white; }
 .demo-listing span { overflow-wrap:anywhere; }
 @media (min-width:761px) and (max-width:900px) { .demo-steps { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+.app-after-demo { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding:18px 4px 0; }
+.app-after-demo p { margin:0; }
+.community-details .step-grid article { background:var(--white); }
+.community-note { margin:20px 0 0; }
+.footer-links { display:flex; flex-wrap:wrap; gap:14px; }
+@media(max-width:760px) { .app-after-demo .button { width:100%; } .hero-actions .button { width:100%; } }
