@@ -4,10 +4,10 @@ import { useState } from "react";
 import { SeRentaIcon } from "@/components/icons/SeRentaLogo";
 
 const steps = [
-  { title: "Ves un letrero", copy: "Mientras caminas por tu colonia, descubres un letrero de renta. Anotas lo que observas sin exponer datos personales.", status: "Sin publicar", signal: "black", detail: "Ubicación aproximada por definir", foot: "El letrero aún no aparece en el mapa." },
-  { title: "Compartes el reporte", copy: "Con tu cuenta, marcas la zona, escribes el precio observado y una descripción breve. La comunidad recibe un reporte todavía sin consenso.", status: "Sin consenso", signal: "black", detail: "Precio observado · $8,500 MXN", foot: "Publicar un reporte no genera reputación automáticamente." },
-  { title: "Vecinos corroboran", copy: "Otras personas pasan por la zona y confirman lo que vieron. Si predominan las confirmaciones, el estado cambia a verde.", status: "Confirmaciones predominantes", signal: "green", detail: "Varios vecinos confirmaron", foot: "El reconocimiento requiere corroboración independiente y revisión humana." },
-  { title: "La información cambia", copy: "El letrero desaparece y vecinos señalan que la vivienda ya no está disponible. Al alcanzar el criterio de inactividad se muestra gris.", status: "Posiblemente no disponible", signal: "gray", detail: "Señales de inactividad", foot: "Verifica siempre por tu cuenta; un estado no es una garantía." },
+  { title: "Una renta por verificar", copy: "Ves un letrero en tu colonia y encuentras una oferta que dice corresponder a esa vivienda. Antes de pagar, conviene verificar lo que se puede comprobar.", status: "Sin publicar", signal: "black", detail: "Información por comprobar", foot: "No envíes anticipos sin verificar el inmueble y a quien lo ofrece." },
+  { title: "Compartes lo observado", copy: "Con tu cuenta, marcas la zona aproximada y registras lo que viste. El reporte aún no tiene consenso. No compartas teléfonos, rostros ni información privada.", status: "Sin consenso", signal: "black", detail: "Reporte comunitario nuevo", foot: "Publicar un reporte no genera reputación automáticamente." },
+  { title: "La comunidad advierte", copy: "Otros vecinos observan inconsistencias y emiten señales de posible fraude. Si predominan las alertas, el reporte cambia a amarillo.", status: "Posible riesgo", signal: "yellow", detail: "Señales de riesgo predominantes", foot: "Una señal de riesgo no es una prueba de fraude ni una acusación contra alguien." },
+  { title: "Se revisa el reporte", copy: "Cuando se alcanza el umbral inicial de alertas de fraude, el reporte se retira del mapa para revisión. El equipo de moderación evalúa las señales y existe derecho a apelar.", status: "Retirado para revisión", signal: "red", detail: "Revisión de moderación", foot: "La comunidad ayuda a reducir riesgos; ningún estado garantiza que una renta sea segura." },
 ];
 
 export default function ReportDemo() {
@@ -25,7 +25,7 @@ export default function ReportDemo() {
           <div className="map-road road-one" /><div className="map-road road-two" /><div className="map-road road-three" /><div className="map-road road-four" />
           <span className="map-zone">Colonia de ejemplo</span>
           <span className="map-zone map-zone-two">Zona aproximada</span>
-          <span className={"map-pin " + step.signal + (index === 0 ? " map-pin-draft" : "")}><SeRentaIcon size={52} color="currentColor" /></span>
+          {index === steps.length - 1 ? <span className="map-removal">Reporte retirado del mapa</span> : <span className={"map-pin " + step.signal + (index === 0 ? " map-pin-draft" : "")}><SeRentaIcon size={52} color="currentColor" /></span>}
           <div className="map-caption">Mapa ilustrativo · CDMX</div>
         </div>
         <div className="demo-detail" aria-live="polite" aria-atomic="true">

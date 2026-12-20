@@ -28,45 +28,45 @@ export default function Home() {
       <main id="contenido">
         <section className="hero wrap" id="inicio">
           <div className="hero-copy">
-            <span className="eyebrow">Ciudad de México · Piloto privado</span>
-            <h1>Tu próximo hogar puede estar a la <em>vuelta de la esquina.</em></h1>
-            <p>Descubre los letreros de renta que tus vecinos ven en la calle. Comparte, confirma y ayuda a que buscar hogar sea un poco más fácil y seguro.</p>
+            <span className="eyebrow">De la comunidad, para la comunidad</span>
+            <h1>Prevenir fraudes de renta <em>es tarea de todos.</em></h1>
+            <p>Una red comunitaria donde vecinos comparten lo que observan, corroboran información y advierten sobre posibles fraudes de renta. Antes de entregar dinero, conoce las señales de alerta.</p>
             <div className="hero-actions">
-              <a className="button primary" href="#demo">Explora cómo funciona <span aria-hidden="true">↘</span></a>
-              <a className="text-link" href="#como-funciona">Conoce la comunidad</a>
+              <a className="button primary" href="#demo">Conoce cómo nos protegemos <span aria-hidden="true">↘</span></a>
+              <a className="text-link" href="#como-funciona">Cómo puedes ayudar</a>
             </div>
-            <p className="hero-note">Sin intermediarios ni depósitos dentro de Se Renta.</p>
+            <p className="hero-note">Piloto privado en CDMX · No somos un portal inmobiliario.</p>
           </div>
           <figure className="hero-photo">
             <Image src="/images/calle-cdmx.webp" alt="Escena ilustrativa de una calle residencial en Ciudad de México con un letrero de renta" width={1100} height={825} priority sizes="(max-width: 760px) 100vw, 50vw" />
             <figcaption>Imagen ilustrativa generada · No es una oferta de renta</figcaption>
-            <div className="photo-card" aria-hidden="true"><span className="photo-pin"><SeRentaIcon size={30} color="#eed171" /></span><div><b>Un letrero, una oportunidad.</b><span>Comparte lo que ves en tu colonia.</span></div></div>
+            <div className="photo-card" aria-hidden="true"><span className="photo-pin"><SeRentaIcon size={30} color="#eed171" /></span><div><b>Un reporte puede evitar un engaño.</b><span>Tu observación puede proteger a otra persona.</span></div></div>
           </figure>
         </section>
         <section className="intro-band" id="como-funciona">
           <div className="wrap section">
             <div className="section-heading">
               <div><span className="eyebrow">La idea es sencilla</span><h2>De la comunidad,<br />para la comunidad.</h2></div>
-              <p>Personas ayudando a personas. No necesitas ser un agente inmobiliario para aportar información útil.</p>
+              <p>La comunidad es quien observa, aporta evidencia y se cuida. No intermediamos operaciones inmobiliarias: buscamos reducir el riesgo de engaños entre todos.</p>
             </div>
             <div className="step-grid">
-              <article><span className="step-icon" aria-hidden="true">⌖</span><h3>Descubre</h3><p>Consulta ubicaciones aproximadas y precios observados. El mapa público se habilitará después del piloto.</p></article>
-              <article><span className="step-icon" aria-hidden="true">＋</span><h3>Comparte</h3><p>Con tu cuenta, registra un letrero, su ubicación aproximada y el precio o una descripción. No incluyas teléfonos ni datos personales.</p></article>
-              <article><span className="step-icon" aria-hidden="true">✓</span><h3>Corrobora</h3><p>Si pasaste por ahí, confirma si sigue disponible o señala un riesgo. Tu voto puede cambiar mientras el reporte esté visible.</p></article>
+              <article><span className="step-icon" aria-hidden="true">⌖</span><h3>Consulta antes de confiar</h3><p>Conoce lo que otros vecinos observaron, las confirmaciones y las señales de riesgo. El mapa es una herramienta de prevención, no un catálogo de viviendas.</p></article>
+              <article><span className="step-icon" aria-hidden="true">＋</span><h3>Comparte lo que observas</h3><p>Con tu cuenta, registra un letrero, su ubicación aproximada y el precio o una descripción. No incluyas teléfonos ni datos personales.</p></article>
+              <article><span className="step-icon" aria-hidden="true">✓</span><h3>Advierte y corrobora</h3><p>Si pasaste por ahí, confirma si sigue disponible o señala un riesgo. Tu voto puede cambiar mientras el reporte esté visible.</p></article>
             </div>
           </div>
         </section>
         <section className="wrap section" id="demo">
           <div className="section-heading">
-            <div><span className="eyebrow">Demostración interactiva</span><h2>Así cambia un reporte.</h2></div>
-            <p>Prueba el recorrido de un letrero desde que alguien lo descubre hasta que la comunidad actualiza su estado.</p>
+            <div><span className="eyebrow">Demostración interactiva</span><h2>Así nos cuidamos entre vecinos.</h2></div>
+            <p>Explora cómo una observación se convierte en un aviso comunitario y cómo se revisan las señales de posible fraude.</p>
           </div>
           <ReportDemo />
         </section>
         <section className="trust-band" id="confianza">
           <div className="wrap section trust-grid">
             <div>
-              <span className="eyebrow">Confianza comunitaria</span>
+              <span className="eyebrow">La confianza se construye entre todos</span>
               <h2>La reputación se gana,<br />no se compra.</h2>
               <p>No premiamos publicar por publicar. Las aportaciones necesitan corroboración independiente y revisión humana para recibir reconocimiento.</p>
               <ul className="trust-checks">
@@ -151,13 +151,13 @@ export default function Home() {
           </div>
         </section>
         <section className="wrap section end">
-          <span className="eyebrow">Construyamos una mejor forma de buscar hogar</span>
-          <h2>El próximo letrero que veas puede ayudar a alguien.</h2>
-          <p>Estamos preparando el piloto en CDMX. Explora la demostración y conoce las reglas de la comunidad.</p>
-          <a className="button primary" href="#demo">Ver cómo participar</a>
+          <span className="eyebrow">De la comunidad, para la comunidad</span>
+          <h2>Tu aportación puede proteger a otra persona.</h2>
+          <p>Estamos preparando el piloto en CDMX. Conoce cómo ayudar a prevenir engaños sin acusar a nadie sin evidencia.</p>
+          <a className="button primary" href="#demo">Descubre cómo ayudar</a>
         </section>
       </main>
-      <footer className="site-footer wrap"><a className="brand" href="#inicio"><SeRentaIcon size={30} color="#eac565" /> Se Renta.</a><span>Un proyecto de The Nexus · Piloto privado</span><a href="#inquilinos">Guía para inquilinos</a></footer>
+      <footer className="site-footer wrap"><a className="brand" href="#inicio"><SeRentaIcon size={30} color="#eac565" /> Se Renta.</a><span>De la comunidad, para la comunidad · The Nexus</span><a href="#inquilinos">Guía para inquilinos</a></footer>
     </>
   );
 }

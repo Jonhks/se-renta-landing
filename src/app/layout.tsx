@@ -1,9 +1,9 @@
 import "./globals.css";
 export const metadata = {
   robots: { index: false, follow: false },
-  title: "Se Renta | Piloto comunitario en CDMX",
+  title: "Se Renta | Prevención comunitaria de fraudes de renta",
   description:
-    "Conoce cómo compartir y verificar letreros de renta en tu colonia.",
+    "De la comunidad, para la comunidad. Compartimos observaciones y señales de riesgo para ayudar a prevenir fraudes de renta.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
