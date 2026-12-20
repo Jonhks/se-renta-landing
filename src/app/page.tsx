@@ -30,9 +30,9 @@ export default function Home() {
           <div className="hero-copy">
             <span className="eyebrow">De la comunidad, para la comunidad</span>
             <h1>Prevenir fraudes de renta <em>es tarea de todos.</em></h1>
-            <p>Una red comunitaria donde vecinos comparten lo que observan, corroboran información y advierten sobre posibles fraudes de renta. Antes de entregar dinero, conoce las señales de alerta.</p>
+            <p>Una red comunitaria para prevenir fraudes de renta: crea nuevos avisos de lo que observas, valida los que ya existen y comparte señales de riesgo antes de que alguien entregue dinero.</p>
             <div className="hero-actions">
-              <a className="button primary" href="#demo">Conoce cómo nos protegemos <span aria-hidden="true">↘</span></a>
+              <a className="button primary" href="#demo">Aprende a crear y validar avisos <span aria-hidden="true">↘</span></a>
               <a className="text-link" href="#como-funciona">Cómo puedes ayudar</a>
             </div>
             <p className="hero-note">Piloto privado en CDMX · No somos un portal inmobiliario.</p>
@@ -51,15 +51,15 @@ export default function Home() {
             </div>
             <div className="step-grid">
               <article><span className="step-icon" aria-hidden="true">⌖</span><h3>Consulta antes de confiar</h3><p>Conoce lo que otros vecinos observaron, las confirmaciones y las señales de riesgo. El mapa es una herramienta de prevención, no un catálogo de viviendas.</p></article>
-              <article><span className="step-icon" aria-hidden="true">＋</span><h3>Comparte lo que observas</h3><p>Con tu cuenta, registra un letrero, su ubicación aproximada y el precio o una descripción. No incluyas teléfonos ni datos personales.</p></article>
-              <article><span className="step-icon" aria-hidden="true">✓</span><h3>Advierte y corrobora</h3><p>Si pasaste por ahí, confirma si sigue disponible o señala un riesgo. Tu voto puede cambiar mientras el reporte esté visible.</p></article>
+              <article><span className="step-icon" aria-hidden="true">＋</span><h3>Crea un aviso nuevo</h3><p>¿Viste un letrero que aún no aparece? Con tu cuenta, marca su ubicación aproximada en el mapa y agrega el precio o una descripción. No incluyas datos personales.</p></article>
+              <article><span className="step-icon" aria-hidden="true">✓</span><h3>Valida un aviso existente</h3><p>Si pasaste por ahí, confirma si sigue disponible o señala un riesgo. Tu voto puede cambiar mientras el reporte esté visible.</p></article>
             </div>
           </div>
         </section>
         <section className="wrap section" id="demo">
           <div className="section-heading">
             <div><span className="eyebrow">Demostración interactiva</span><h2>Así nos cuidamos entre vecinos.</h2></div>
-            <p>Explora cómo una observación se convierte en un aviso comunitario y cómo se revisan las señales de posible fraude.</p>
+            <p>Practica cómo crear tu propio aviso en el mapa, cómo la comunidad lo valida y qué ocurre si aparecen señales de posible fraude.</p>
           </div>
           <ReportDemo />
         </section>
