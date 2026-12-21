@@ -22,8 +22,8 @@ function getAppUrl() {
 }
 
 export default function Home() {
-  const appUrl = getAppUrl();
-  const configuredEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
+  const appUrl = getAppUrl() ?? "https://se-renta-app-web.vercel.app";
+  const configuredEmail = process.env.VERCEL_ENV==="production"?process.env.NEXT_PUBLIC_PROJECT_EMAIL?.trim()||"":process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
   const contactEmail = /^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(configuredEmail) ? configuredEmail : null;
   return (
     <>
