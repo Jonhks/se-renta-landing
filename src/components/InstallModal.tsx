@@ -72,7 +72,7 @@ export default function InstallModal({
                   </li>
                   <li>
                     Verás un banner que dice{" "}
-                    <strong>"Agregar a la pantalla de inicio"</strong>. Si no
+                    <strong>«Agregar a la pantalla de inicio»</strong>. Si no
                     aparece, toca el menú{" "}
                     <span className="inline-block bg-white/10 px-2 rounded-sm mx-1 text-xs">
                       (tres puntos ⋮ arriba a la derecha)
@@ -81,8 +81,8 @@ export default function InstallModal({
                   </li>
                   <li>
                     Selecciona{" "}
-                    <strong>"Agregar a la pantalla de inicio"</strong> y
-                    confirma tocando <strong>"Agregar"</strong>.
+                    <strong>«Agregar a la pantalla de inicio»</strong> y
+                    confirma tocando <strong>«Agregar»</strong>.
                   </li>
                   <li>
                     ¡Listo! Verás el ícono de SE RENTA en tu pantalla de inicio.
@@ -106,11 +106,11 @@ export default function InstallModal({
                   </li>
                   <li>
                     Desliza hacia abajo en el menú y selecciona{" "}
-                    <strong>"Agregar a Inicio"</strong> (Add to Home Screen 📱).
+                    <strong>«Agregar a Inicio»</strong> (Add to Home Screen 📱).
                   </li>
                   <li>
                     Escribe un nombre si quieres y toca{" "}
-                    <strong>"Agregar"</strong> arriba a la derecha.
+                    <strong>«Agregar»</strong> arriba a la derecha.
                   </li>
                   <li>
                     ¡SE RENTA ya estará en tu pantalla de inicio como una app
@@ -130,7 +130,7 @@ export default function InstallModal({
                   <li>
                     Busca el ícono de instalación en la barra de dirección{" "}
                     <span className="inline-block bg-white/10 px-2 rounded-sm mx-1 text-xs">
-                      (símbolo de descarga o "+")
+                      (símbolo de descarga o «+»)
                     </span>
                     . Si no aparece, abre el menú{" "}
                     <span className="inline-block bg-white/10 px-2 rounded-sm mx-1 text-xs">
@@ -139,7 +139,7 @@ export default function InstallModal({
                     .
                   </li>
                   <li>
-                    Haz clic en <strong>"Instalar aplicación"</strong> y
+                    Haz clic en <strong>«Instalar aplicación»</strong> y
                     confirma.
                   </li>
                   <li>
@@ -159,7 +159,7 @@ export default function InstallModal({
                   <li>
                     En la barra de menú superior, haz clic en{" "}
                     <strong>Archivo</strong> (File) y luego en{" "}
-                    <strong>"Agregar al Dock"</strong> (Add to Dock).
+                    <strong>«Agregar al Dock»</strong> (Add to Dock).
                   </li>
                   <li>
                     Confirma. SE RENTA aparecerá en tu Dock como cualquier otra
