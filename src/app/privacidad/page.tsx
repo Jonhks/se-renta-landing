@@ -1,0 +1,17 @@
+import Link from "next/link";
+export const metadata = {title:"Aviso de privacidad · Se Renta (borrador)"};
+export default function Privacy() {
+  return <main className="wrap section legal-page">
+    <Link href="/">← Volver a Se Renta</Link>
+    <span className="eyebrow">Borrador para revisión · 19 diciembre 2026</span>
+    <h1>Aviso de privacidad</h1>
+    <p className="legal-notice">Borrador interno. La identidad y domicilio del responsable y el canal formal de derechos ARCO todavía deben confirmarse. No es un aviso integral vigente.</p>
+    <h2>1. Responsable</h2><p>Proyecto Se Renta, iniciativa de The Nexus. Nombre o razón social y domicilio legal por confirmar. No se presupone que The Nexus sea una persona moral constituida.</p>
+    <h2>2. Datos y finalidades</h2><ul><li>Cuenta: identificador, correo y datos de perfil recibidos al autenticar, según los permisos autorizados, para administrar acceso y prevenir abuso.</li><li>Participación: avisos, ubicación aproximada, precio o descripción, votos, estado, fechas, reputación y alias voluntario para operar el mapa y evaluar aportaciones.</li><li>Moderación: comentarios, evidencias admitidas, apelaciones y decisiones, para resolver incidencias y mantener un historial de control.</li><li>Seguridad: registros técnicos necesarios para proteger el servicio y diagnosticar errores.</li></ul><p>No pedimos datos sensibles ni documentos personales en avisos. No se prevé usar datos para publicidad personalizada ni venderlos. El alias público es voluntario.</p>
+    <h2>3. Visibilidad y proveedores</h2><p>Los avisos están destinados a compartirse con la comunidad autorizada; las evidencias privadas y las solicitudes de revisión no deben ser públicas. El piloto usa Supabase para datos y autenticación, Vercel para alojamiento y, cuando se habilite, Google para autenticación. Se usan mapas de OpenStreetMap. Debe confirmarse el tratamiento de cada proveedor, ubicaciones, contratos y transferencias o remisiones aplicables antes de producción.</p>
+    <h2>4. Conservación y seguridad</h2><p>La caducidad de avisos y la conservación de datos personales son asuntos distintos. Se definirá una política de retención y eliminación diferenciada de cuentas, evidencias, registros y apelaciones. Aplicamos controles de acceso y minimización; ninguna medida garantiza seguridad absoluta. La PWA no almacena en caché los avisos ni páginas de sesión.</p>
+    <h2>5. Tus derechos y preferencias</h2><p>Se contempla un canal para ejercer acceso, rectificación, cancelación y oposición (ARCO), revocar consentimiento o limitar el uso o divulgación, según corresponda. El canal, requisitos de identificación proporcionada, responsable de atención y procedimiento deben confirmarse antes de publicar el aviso definitivo. No envíes identificaciones o documentos por medios no autorizados.</p>
+    <h2>6. Cookies y cambios</h2><p>La sesión y los controles de acceso pueden utilizar cookies necesarias. Debe auditarse el uso técnico de proveedores y cualquier analítica antes de habilitarla. Los cambios del aviso se comunicarán en esta página y por los medios que determine el responsable.</p>
+    <h2>7. Referencia normativa</h2><p>La revisión se basa en la <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf">Ley Federal de Protección de Datos Personales en Posesión de los Particulares</a>, especialmente los requisitos del aviso y los derechos ARCO. Falta validación profesional de vigencia, obligaciones y operación real.</p>
+  </main>;
+}

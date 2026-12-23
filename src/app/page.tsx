@@ -1,606 +1,203 @@
-"use client";
+import Image from "next/image";
+import { SeRentaIcon } from "@/components/icons/SeRentaLogo";
+import ReportDemo from "./report-demo";
+import Contact from "./contact";
 
-import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
-import ContactModal from "@/components/ContactModal";
-import InstallModal from "@/components/InstallModal";
-import TermsModal from "@/components/TermsModal";
-import { SeRentaLogo } from "@/components/icons/SeRentaLogo";
+const states = [
+  ["black", "Negro", "Sin consenso todavía."],
+  ["green", "Verde", "Predominan las confirmaciones."],
+  ["yellow", "Amarillo", "Predominan las señales de posible fraude."],
+  ["gray", "Gris", "Hay señales de que ya no está disponible."],
+  ["red", "Rojo", "Retirado del mapa para revisión tras alcanzar el umbral inicial de alertas."],
+];
+
+// Only an explicitly configured HTTPS URL can send users to the app.
+function getAppUrl() {
+  try {
+    const url = new URL(process.env.NEXT_PUBLIC_APP_URL || "");
+    return url.protocol === "https:" && !url.username && !url.password && !url.search && !url.hash && url.pathname === "/" ? url.origin : null;
+  } catch {
+    return null;
+  }
+}
 
 export default function Home() {
-  const appUrl = "https://se-renta-app-web.vercel.app/";
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isInstallModalOpen, setIsInstallModalOpen] = useState(false);
-  const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  // Swipe / drag state
-  const dragStartX = useRef<number | null>(null);
-  const SWIPE_THRESHOLD = 50;
-
-  const testimonials = [
-    {
-      quote:
-        "Llevaba semanas viendo los mismos anuncios falsos en grupos de Facebook. Con este mapa pude ver opciones que apenas habían colgado el letrero en la calle ayer.",
-      author: "Usuario Beta",
-      role: "Buscando en CDMX",
-      color: "from-blue-500 to-purple-500",
-    },
-    {
-      quote:
-        "Me robaron $6,000 MXN de depósito en un grupo de Facebook por un depa que ni existía. Si hubiera existido esta app para verificar antes, me habría ahorrado los ahorros de meses.",
-      author: "Víctima de fraude",
-      role: "Ahora revisa en SE RENTA",
-      color: "from-red-500 to-orange-500",
-    },
-    {
-      quote:
-        "Fui a ver un depa que decía 'disponible' en un portal grande y resultó que ya estaba rentado hace 1 mes. Aquí la comunidad lo marca gris y ya no pierdes el tiempo.",
-      author: "Usuario Activo",
-      role: "Ahorrando tiempo en el tráfico",
-      color: "from-green-400 to-emerald-600",
-    },
-    {
-      quote:
-        "Me encanta que yo misma puedo ir subiendo los letreros que veo por mi calle. Es como armar nuestra propia red de vecinos para buscar depa sin inmobiliarias abusivas.",
-      author: "Aportadora Top",
-      role: "Más de 15 reportes confirmados",
-      color: "from-pink-500 to-rose-500",
-    },
-  ];
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 100);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-    }, 25000);
-    return () => clearInterval(timer);
-  }, [testimonials.length]);
-
-  const handleDragStart = (clientX: number) => {
-    dragStartX.current = clientX;
-  };
-
-  const handleDragEnd = (clientX: number) => {
-    if (dragStartX.current === null) return;
-    const delta = dragStartX.current - clientX;
-    if (Math.abs(delta) >= SWIPE_THRESHOLD) {
-      if (delta > 0) {
-        // swipe left → next
-        setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-      } else {
-        // swipe right → prev
-        setCurrentTestimonial(
-          (prev) => (prev - 1 + testimonials.length) % testimonials.length,
-        );
-      }
-    }
-    dragStartX.current = null;
-  };
-
+  const appUrl = getAppUrl() ?? "https://se-renta-app-web.vercel.app";
+  const configuredEmail = process.env.VERCEL_ENV==="production"?process.env.NEXT_PUBLIC_PROJECT_EMAIL?.trim()||"":process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
+  const contactEmail = /^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(configuredEmail) ? configuredEmail : null;
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-white/20">
-      <main className="max-w-5xl mx-auto px-6 pt-12 pb-32 md:pt-24 md:pb-48 overflow-hidden">
-        {/* Header / Nav */}
-        <header className="flex justify-between items-center mb-8 md:mb-16 animate-fade-in-up">
-          <SeRentaLogo
-            iconSize={36}
-            fontSize={20}
-            color="white"
-          />
-          <Link
-            href={appUrl}
-            target="_blank"
-            className="text-sm font-medium hover:text-gray-300 transition-colors"
-          >
-            Ir a la App ↗
-          </Link>
-        </header>
-
-        {/* Hero Section */}
-        <section className="max-w-5xl mb-32 md:mb-48 animate-fade-in-up delay-100">
-          <div className="inline-block px-4 py-1.5 mb-6 rounded-full border border-yellow-500/30 bg-yellow-500/10 text-yellow-500 text-sm font-medium tracking-wide">
-            🚧 Proyecto en fase de desarrollo (MVP) — Algunas funcionalidades
-            aún no están listas
-          </div>
-
-          {/* Scroll Down Indicator — visible on mobile BELOW the badge, hidden on desktop (shown below) */}
-          <div
-            className={`flex md:hidden justify-center mb-4 mt-6 transition-opacity duration-500 ${
-              isScrolled ? "opacity-0 pointer-events-none" : "opacity-100"
-            }`}
-          >
-            <div className="flex flex-col items-center text-white/50 animate-bounce cursor-default">
-              <span className="text-sm font-medium mb-1 tracking-widest uppercase">
-                Descubre más abajo
-              </span>
-              <div className="flex flex-col items-center">
-                <svg
-                  className="w-6 h-6"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-                <svg
-                  className="w-6 h-6 -mt-3"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-              </div>
+    <>
+      <a className="skip" href="#contenido">Saltar al contenido</a>
+      <header className="site-header wrap">
+        <a className="brand" href="#inicio" aria-label="Se Renta, inicio">
+          <SeRentaIcon size={38} color="#eac565" /><span>Se Renta<span className="brand-dot">.</span></span>
+        </a>
+        <nav aria-label="Navegación principal">
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#confianza">Confianza</a>
+          <a href="#inquilinos">Guía</a>
+        </nav>
+        <a className="nav-cta" href={appUrl || "#demo"}>{appUrl ? "Entrar a Se Renta" : "Ver demostración"}</a>
+      </header>
+      <main id="contenido">
+        <section className="hero wrap" id="inicio">
+          <div className="hero-copy">
+            <span className="eyebrow">De la comunidad, para la comunidad</span>
+            <h1>Prevenir fraudes de renta <em>es tarea de todos.</em></h1>
+            <p>Una red comunitaria para prevenir fraudes de renta: crea nuevos avisos de lo que observas, valida los que ya existen y comparte señales de riesgo antes de que alguien entregue dinero.</p>
+            <div className="hero-actions">
+              {appUrl && <a className="button primary" href={appUrl}>Consultar avisos <span aria-hidden="true">↗</span></a>}
+              {appUrl && <a className="button secondary" href={appUrl + "/#crear-aviso"}>Crear un aviso</a>}
+              <a className={appUrl ? "text-link" : "button primary"} href="#demo">Ver cómo funciona <span aria-hidden="true">↘</span></a>
             </div>
+            <p className="hero-note">Piloto privado en CDMX · Acceso por invitación. La demostración no requiere cuenta.</p>
           </div>
-          <h1 className="text-5xl md:text-7xl font-semibold tracking-tight leading-tight mb-8">
-            Evita fraudes y perder dinero buscando depa. <br />
-            <span className="text-gray-400">
-              De la comunidad para la comunidad{" "}
-            </span>
-          </h1>
-          <p className="text-xl md:text-2xl text-gray-400 mb-10 leading-relaxed max-w-2xl">
-            Un mapa comunitario donde las personas confirman qué está disponible
-            y reportan posibles fraudes.
-          </p>
-
-          {/* Scroll Down Indicator — only on desktop, at the bottom of the hero */}
-          <div
-            className={`hidden md:flex w-full justify-center mt-12 transition-opacity duration-500 ${
-              isScrolled ? "opacity-0 pointer-events-none" : "opacity-100"
-            }`}
-          >
-            <div className="flex flex-col items-center text-white/50 animate-bounce cursor-default">
-              <span className="text-sm font-medium mb-1 tracking-widest uppercase">
-                Descubre más abajo
-              </span>
-              <div className="flex flex-col items-center">
-                <svg
-                  className="w-6 h-6"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-                <svg
-                  className="w-6 h-6 -mt-3"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-              </div>
+          <figure className="hero-photo">
+            <Image src="/images/calle-cdmx.webp" alt="Escena ilustrativa de una calle residencial en Ciudad de México con un letrero de renta" width={1100} height={825} priority sizes="(max-width: 760px) 100vw, 50vw" />
+            <figcaption>Imagen ilustrativa generada · No es una oferta de renta</figcaption>
+            <div className="photo-card" aria-hidden="true"><span className="photo-pin"><SeRentaIcon size={30} color="#eed171" /></span><div><b>Un reporte puede evitar un engaño.</b><span>Tu observación puede proteger a otra persona.</span></div></div>
+          </figure>
+        </section>
+        <section className="intro-band" id="como-funciona">
+          <div className="wrap section">
+            <div className="section-heading">
+              <div><span className="eyebrow">La idea es sencilla</span><h2>De la comunidad,<br />para la comunidad.</h2></div>
+              <p>La comunidad es quien observa, aporta evidencia y se cuida. No intermediamos operaciones inmobiliarias: buscamos reducir el riesgo de engaños entre todos.</p>
+            </div>
+            <div className="step-grid">
+              <article><span className="step-icon" aria-hidden="true">⌖</span><h3>Consulta antes de confiar</h3><p>Conoce lo que otros vecinos observaron, las confirmaciones y las señales de riesgo. El mapa es una herramienta de prevención, no un catálogo de viviendas.</p></article>
+              <article><span className="step-icon" aria-hidden="true">＋</span><h3>Crea un aviso nuevo</h3><p>¿Viste un letrero que aún no aparece? Con tu cuenta, marca su ubicación aproximada en el mapa y agrega el precio o una descripción. No incluyas datos personales.</p></article>
+              <article><span className="step-icon" aria-hidden="true">✓</span><h3>Valida un aviso existente</h3><p>Si pasaste por ahí, confirma si sigue disponible o señala un riesgo. Tu voto puede cambiar mientras el reporte esté visible.</p></article>
             </div>
           </div>
         </section>
-
-        {/* Manifesto */}
-        <section className="mb-32 md:mb-48 animate-fade-in-up delay-200">
-          <div className="p-10 md:p-16 bg-white/5 border border-white/10 rounded-3xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 p-32 bg-white/5 blur-3xl rounded-full -mr-16 -mt-16 pointer-events-none"></div>
-            <h2 className="text-3xl font-semibold mb-8 tracking-tight relative z-10">
-              Manifiesto
-            </h2>
-            <div className="space-y-6 text-lg text-gray-300 leading-relaxed relative z-10">
-              <p>
-                <strong className="text-white font-medium">
-                  De la comunidad, para la comunidad.
-                </strong>{" "}
-                Buscar dónde vivir no debería ser un riesgo de fraude, ni una
-                pérdida de tiempo llamando a números que ya no existen.
-              </p>
-              <p>
-                Creemos que la inteligencia colectiva es mejor que cualquier
-                algoritmo inmobiliario. Quienes caminan las calles y ven los
-                letreros son la mejor fuente de verdad.
-              </p>
-              <p>
-                <strong className="text-white font-medium">
-                  Tus datos son tuyos y están seguros.
-                </strong>{" "}
-                No somos un data broker. Tus aportaciones están resguardadas de
-                forma segura y se utilizan exclusivamente para mantener el mapa
-                limpio y confiable.
-              </p>
-            </div>
+        <section className="wrap section" id="demo">
+          <div className="section-heading">
+            <div><span className="eyebrow">Demostración interactiva</span><h2>Así nos cuidamos entre vecinos.</h2></div>
+            <p>Practica cómo crear tu propio aviso en el mapa, cómo la comunidad lo valida y qué ocurre si aparecen señales de posible fraude.</p>
           </div>
+          <ReportDemo />
+          {appUrl && <div className="app-after-demo"><p>¿Listo para contribuir? En el piloto necesitarás una cuenta autorizada.</p><a className="button primary" href={appUrl}>Ir a la aplicación <span aria-hidden="true">↗</span></a></div>}
         </section>
-
-        {/* Cómo Funciona */}
-        <section className="mb-32 md:mb-48 bg-neutral-900/50 rounded-3xl p-8 md:p-12 border border-white/5 animate-fade-in-up delay-[250ms]">
-          <h2 className="text-3xl font-semibold mb-8 text-center">
-            ¿Qué pasa después de abrir el mapa?
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-2xl mb-6">
-                1️⃣
-              </div>
-              <h3 className="text-xl font-medium mb-3">
-                Encuentras reportes reales
-              </h3>
-              <p className="text-gray-400">
-                Navega por el mapa y selecciona los pines para ver detalles de
-                renta en tu zona.
-              </p>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-2xl mb-6">
-                2️⃣
-              </div>
-              <h3 className="text-xl font-medium mb-3">
-                Puedes confirmar reportes
-              </h3>
-              <p className="text-gray-400">
-                Si un reporte es falso o ya se rentó, puedes votar para ayudar a
-                los demás.
-              </p>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-2xl mb-6">
-                3️⃣
-              </div>
-              <h3 className="text-xl font-medium mb-3">Tu reputación suma</h3>
-              <p className="text-gray-400">
-                Tus aportes correctos y confirmados construyen tu Score en la
-                comunidad.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Sistema de Dominancia y Marcadores */}
-        <section className="mb-32 md:mb-48 animate-fade-in-up delay-300">
-          <h2 className="text-3xl font-semibold mb-6">El lenguaje del mapa</h2>
-          <p className="text-gray-400 text-lg mb-12 max-w-2xl">
-            Nuestros marcadores cambian de color en tiempo real según los votos
-            de la comunidad. Sabrás la verdad antes de interactuar.
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-            <div className="p-6 bg-neutral-900 border border-neutral-800 rounded-2xl hover:border-green-500/50 transition-colors">
-              <div className="w-6 h-6 rounded-full bg-green-600 ring-2 ring-white mb-4"></div>
-              <h3 className="font-medium text-white mb-2">Verde</h3>
-              <p className="text-sm text-gray-400">
-                Disponible. La comunidad confirma que está activo y es real.
-              </p>
-            </div>
-
-            <div className="p-6 bg-neutral-900 border border-neutral-800 rounded-2xl hover:border-yellow-500/50 transition-colors">
-              <div className="w-6 h-6 rounded-full bg-yellow-500 ring-2 ring-white mb-4"></div>
-              <h3 className="font-medium text-white mb-2">Amarillo</h3>
-              <p className="text-sm text-gray-400">
-                Precaución. Hay reportes de posible fraude o inconsistencias.
-              </p>
-            </div>
-
-            <div className="p-6 bg-neutral-900 border border-neutral-800 rounded-2xl hover:border-red-500/50 transition-colors">
-              <div className="w-6 h-6 rounded-full bg-red-600 ring-2 ring-white mb-4"></div>
-              <h3 className="font-medium text-white mb-2">Rojo</h3>
-              <p className="text-sm text-gray-400">
-                Alerta roja. Fraude confirmado. Con 3 votos se oculta del mapa.
-              </p>
-            </div>
-
-            <div className="p-6 bg-neutral-900 border border-neutral-800 rounded-2xl hover:border-gray-500/50 transition-colors">
-              <div className="w-6 h-6 rounded-full bg-gray-600 ring-2 ring-white mb-4"></div>
-              <h3 className="font-medium text-white mb-2">Gris</h3>
-              <p className="text-sm text-gray-400">
-                Ya se rentó. Inactivo (2 votos) o expirado para no hacerte
-                perder tiempo.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Sistema de Reputación */}
-        <section className="mb-32 md:mb-48 border-t border-white/10 pt-20 animate-fade-in-up delay-400">
-          <div className="flex flex-col md:flex-row gap-12 items-center">
-            <div className="flex-1">
-              <h2 className="text-3xl font-semibold mb-6">
-                Tu reputación importa
-              </h2>
-              <p className="text-gray-400 text-lg leading-relaxed mb-6">
-                En SE RENTA, la veracidad se premia. Cada aporte tuyo que la
-                comunidad valide positivamente, mejorará tu{" "}
-                <strong>Score de Reputación</strong>.
-              </p>
-              <ul className="space-y-4 text-gray-300">
-                <li className="flex gap-3 items-start">
-                  <span className="text-white mt-1">⭐</span>
-                  <span>
-                    Usuarios confiables obtienen más tiempo de vida en sus
-                    reportes (hasta 20 días activos).
-                  </span>
-                </li>
-                <li className="flex gap-3 items-start">
-                  <span className="text-white mt-1">🛡️</span>
-                  <span>
-                    Subir información falsa tiene consecuencias. El fraude
-                    confirmado penaliza duramente tu score y te puede costar la
-                    cuenta.
-                  </span>
-                </li>
+        <section className="trust-band" id="confianza">
+          <div className="wrap section trust-grid">
+            <div>
+              <span className="eyebrow">La confianza se construye entre todos</span>
+              <h2>La reputación se gana,<br />no se compra.</h2>
+              <p>No premiamos publicar por publicar. Las aportaciones necesitan corroboración independiente y revisión humana para recibir reconocimiento.</p>
+              <ul className="trust-checks">
+                <li>Un voto por persona y reporte.</li>
+                <li>Sin puntos solo por volumen de publicaciones ni autovotos.</li>
+                <li>Reconocimiento público opcional, con alias.</li>
+                <li>Alertas, revisión y derecho a apelar.</li>
+                <li>Vigencia inicial de 14 días o hasta 20 con trayectoria verificada.</li>
               </ul>
             </div>
-            <div className="flex-1 w-full bg-gradient-to-br from-neutral-900 to-black p-8 rounded-3xl border border-neutral-800 text-center relative overflow-hidden group">
-              <div className="text-6xl mb-4 group-hover:scale-110 transition-transform">
-                👑
-              </div>
-              <div className="text-2xl font-bold mb-2">Sistema Justo</div>
-              <div className="text-sm text-gray-400 px-4">
-                Solo un voto único por usuario para garantizar legitimidad y
-                evitar spam.
-              </div>
+            <div className="legend-card">
+              <h3>Lee el estado de cada reporte</h3>
+              <dl>{states.map(([color, name, desc]) => <div key={color}><dt><span className={"signal " + color} aria-hidden="true" />{name}</dt><dd>{desc}</dd></div>)}</dl>
+              <p className="legend-note">Una alerta no demuestra fraude. Una confirmación no garantiza que la vivienda sea segura ni que siga disponible.</p>
             </div>
           </div>
         </section>
-
-        {/* Features / Architecture Section */}
-        <section className="mb-32 md:mb-48 border-t border-white/10 pt-20 animate-fade-in-up delay-500">
-          <h2 className="text-3xl font-semibold mb-12 text-center">
-            Un sistema operativo comunitario
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div className="p-8 rounded-3xl bg-neutral-900 border border-neutral-800">
-              <div className="text-4xl mb-6">📍</div>
-              <h3 className="text-xl font-medium mb-4">Múltiples Campos</h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                Precio, descripción, teléfono validado a 10 dígitos y (muy
-                pronto) fotos nativas.
-              </p>
-            </div>
-            <div className="p-8 rounded-3xl bg-neutral-900 border border-neutral-800">
-              <div className="text-4xl mb-6">⏳</div>
-              <h3 className="text-xl font-medium mb-4">Base Limpia</h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                Todo reporte caduca a los 14 días. Cero publicaciones fantasma
-                ni teléfonos desconectados.
-              </p>
-            </div>
-            <div className="p-8 rounded-3xl bg-neutral-900 border border-neutral-800">
-              <div className="text-4xl mb-6">🔒</div>
-              <h3 className="text-xl font-medium mb-4">Reglas Seguras</h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                Lectura pública, pero acciones exclusivas para usuarios
-                logueados por Google Auth.
-              </p>
-            </div>
+        <section className="wrap section community-details" id="comunidad">
+          <div className="section-heading">
+            <div><span className="eyebrow">Compromiso comunitario</span><h2>Una comunidad que cuida y reconoce.</h2></div>
+            <p>Buscar dónde vivir no debería significar arriesgar tu dinero. El valor de Se Renta está en observar, corroborar y ayudar a otras personas.</p>
           </div>
-        </section>
-
-        {/* App PWA Installation */}
-        <section className="mb-32 md:mb-48 border-t border-white/10 pt-20 animate-fade-in-up delay-500">
-          <div className="flex flex-col md:flex-row gap-12 items-center bg-white/5 border border-white/10 rounded-3xl p-10 md:p-16">
-            <div className="flex-1">
-              <div className="inline-block px-3 py-1 mb-6 rounded-full bg-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider">
-                Experiencia Nativa
-              </div>
-              <h2 className="text-3xl font-semibold mb-6">
-                Instala la App (PWA)
-              </h2>
-              <p className="text-gray-400 text-lg leading-relaxed mb-8">
-                Para el mejor funcionamiento, notificaciones y comodidad al
-                caminar por la calle, te recomendamos instalar SE RENTA
-                directamente en la pantalla de inicio de tu celular. No ocupa
-                espacio y siempre tendrás la información a la mano.
-              </p>
-              <button
-                onClick={() => setIsInstallModalOpen(true)}
-                className="px-8 py-3 bg-white text-black font-semibold rounded-full hover:scale-105 active:scale-95 transition-transform flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
-              >
-                📱 Ver pasos de instalación
-              </button>
-            </div>
-            <div className="flex-1 w-full flex justify-center">
-              <div className="w-48 h-48 bg-gradient-to-tr from-neutral-800 to-neutral-900 rounded-3xl shadow-2xl border border-white/10 flex items-center justify-center relative overflow-hidden group">
-                <div className="absolute inset-0 bg-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <div className="text-7xl group-hover:scale-110 transition-transform">
-                  📲
-                </div>
-              </div>
-            </div>
+          <div className="step-grid">
+            <article><h3>Primera huella</h3><p>Reconocimiento por empezar a contribuir con información corroborada.</p></article>
+            <article><h3>Guía de barrio</h3><p>Reconocimiento por construir una trayectoria de aportaciones de calidad.</p></article>
+            <article><h3>Referente comunitario</h3><p>Reconocimiento por una trayectoria sostenida. Las insignias y puntos pueden retirarse si cambia la evidencia.</p></article>
           </div>
+          <p className="community-note">Participar públicamente en los reconocimientos es voluntario. Nuestro compromiso es no vender tus datos personales. No publiques datos privados de otras personas.</p>
         </section>
-
-        {/* Testimonios / Evidencia Social */}
-        <section className="mb-32 md:mb-48 animate-fade-in-up delay-[550ms]">
-          <h2 className="text-3xl font-semibold mb-12 text-center">
-            Solucionando un problema real
-          </h2>
-
-          {/* Slider container — height adapts to card content */}
-          <div className="relative max-w-4xl mx-auto">
-            <div
-              className="relative overflow-hidden"
-              /* Mouse drag */
-              onMouseDown={(e) => handleDragStart(e.clientX)}
-              onMouseUp={(e) => handleDragEnd(e.clientX)}
-              /* Touch swipe */
-              onTouchStart={(e) => handleDragStart(e.touches[0].clientX)}
-              onTouchEnd={(e) => handleDragEnd(e.changedTouches[0].clientX)}
-              style={{ cursor: "grab" }}
-            >
-              {testimonials.map((testimony, index) => (
-                <div
-                  key={index}
-                  className={`w-full p-8 bg-white/5 border border-white/10 rounded-2xl transition-all duration-700 ease-in-out select-none ${
-                    index === currentTestimonial
-                      ? "opacity-100 block"
-                      : "opacity-0 hidden"
-                  }`}
-                >
-                  <div className="text-4xl absolute top-6 right-6 opacity-20 select-none">
-                    "
-                  </div>
-                  <p className="text-gray-300 text-lg sm:text-xl italic mb-8 pr-8">
-                    {testimony.quote}
-                  </p>
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`w-12 h-12 rounded-full bg-gradient-to-tr ${testimony.color} flex-shrink-0`}
-                    ></div>
-                    <div>
-                      <div className="font-medium text-white">
-                        {testimony.author}
-                      </div>
-                      <div className="text-sm text-gray-500">
-                        {testimony.role}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Dots — now BELOW the card in normal flow */}
-            <div className="flex justify-center gap-2 mt-6">
-              {testimonials.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentTestimonial(index)}
-                  className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                    index === currentTestimonial
-                      ? "bg-white w-6"
-                      : "bg-white/30 hover:bg-white/50 w-2.5"
-                  }`}
-                  aria-label={`Ir al testimonio ${index + 1}`}
-                />
-              ))}
-            </div>
-          </div>
+        <section className="wrap safety" aria-labelledby="safety-title">
+          <span className="safety-mark" aria-hidden="true">!</span>
+          <div><h2 id="safety-title">Antes de entregar dinero</h2><p>Visita el inmueble, verifica la identidad y facultades de quien renta y evita anticipos bajo presión. Se Renta no cobra depósitos, no intermedia contratos y no garantiza anuncios.</p></div>
         </section>
-
-        {/* Agradecimientos / MVP */}
-        <section className="mb-32 md:mb-48 animate-fade-in-up delay-[600ms]">
-          <div className="p-8 md:p-12 rounded-3xl border border-white/10 bg-white/[0.03] text-center">
-            <div className="text-4xl mb-4">🙌</div>
-            <h2 className="text-2xl font-semibold mb-4">
-              Gracias por ser parte de esto
-            </h2>
-            <p className="text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto mb-4">
-              SE RENTA es un proyecto independiente, hecho con mucho esfuerzo y
-              cariño por la comunidad mexicana. Estamos en versión{" "}
-              <strong className="text-white">MVP</strong> — significa que
-              todavía estamos construyendo y mejorando día a día.
-            </p>
-            <p className="text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto">
-              Si esta app te ha sido útil o crees en la idea,{" "}
-              <strong className="text-white">
-                compártela con alguien que esté buscando dónde vivir
-              </strong>
-              . Cada persona que la use y reporte un letrero hace que el mapa
-              sea más poderoso para todos. 🗺️❤️
-            </p>
-          </div>
-        </section>
-
-        {/* Call to Action / Contact */}
-        <section className="text-center mb-24 mt-40 animate-fade-in-up delay-500">
-          <h2 className="text-3xl md:text-5xl font-semibold mb-8">
-            Ayúdanos a mejorar
-          </h2>
-          <p className="text-gray-400 text-lg mb-10 max-w-xl mx-auto">
-            Este es un proyecto abierto construido iterativamente. ¿Encontraste
-            un bug? ¿Tienes una idea para hacerlo mejor?
+        <div className="wrap">
+      <section className="guide section" id="inquilinos" aria-labelledby="guia">
+        <span className="eyebrow">Guía práctica · CDMX</span>
+        <h2 id="guia">Antes de rentar, pregunta y guarda evidencia.</h2>
+        <p>
+          Esta guía te ayuda a preparar una consulta sobre tus derechos como
+          inquilino. No determina si una renta o un aumento son legales.
+        </p>
+        <details>
+          <summary>Antes de firmar</summary>
+          <p>
+            Visita la vivienda. Pregunta quién puede firmar y cómo acreditar su
+            autorización. Compara la dirección con el contrato. Pide tiempo para
+            leerlo, una copia y aclaraciones por escrito sobre renta, depósito,
+            mantenimiento, duración y forma de terminarlo.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-medium rounded-full transition-colors border border-white/10 flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
-            >
-              ✉️ Envíanos un mensaje
-            </button>
+        </details>
+        <details>
+          <summary>Al recibir las llaves</summary>
+          <p>
+            Anota el estado del inmueble, medidores, llaves y fallas. Acuerda
+            con la otra parte un inventario fechado. Guarda los recibos y una
+            copia de cada acuerdo en un lugar privado.
+          </p>
+        </details>
+        <details>
+          <summary>Si te anuncian un aumento o piden que salgas</summary>
+          <p>
+            Guarda la comunicación, fechas, contrato, renovaciones y
+            comprobantes. Pregunta qué regla estaba vigente, qué excepciones
+            aplican y qué plazos debes atender. Si recibes una notificación
+            oficial busca asesoría cuanto antes. No publiques documentos
+            personales en el mapa.
+          </p>
+        </details>
+        <details>
+          <summary>Fuentes para preparar tu consulta</summary>
+          <p>
+            Busca el texto aplicable y sus transitorios en la{" "}
+            <a href="https://data.consejeria.cdmx.gob.mx/">
+              Consejería Jurídica de la CDMX
+            </a>
+            . Consulta el{" "}
+            <a href="https://www.congresocdmx.gob.mx/">
+              Congreso de la Ciudad de México
+            </a>{" "}
+            para distinguir iniciativas y dictámenes. Una noticia de aprobación
+            no basta para conocer la vigencia.
+          </p>
+        </details>
+      </section>
+
+        </div>
+        <section className="stories-band">
+          <div className="wrap section">
+            <div className="section-heading"><div><span className="eyebrow">Experiencias reales</span><h2>Voces de la comunidad.</h2></div><p>Fragmentos de experiencias previas al piloto, compartidos con autorización. No son reseñas de uso de Se Renta.</p></div>
+            <div className="story-grid">
+              <blockquote><span aria-hidden="true">“</span><p>Llevaba semanas viendo los mismos anuncios falsos en grupos de Facebook.</p><footer>Experiencia compartida · anuncios falsos</footer></blockquote>
+              <blockquote><span aria-hidden="true">“</span><p>Me robaron $6,000 MXN de depósito en un grupo de Facebook por un depa que ni existía.</p><footer>Experiencia compartida · depósito</footer></blockquote>
+              <blockquote><span aria-hidden="true">“</span><p>Fui a ver un depa que decía ‘disponible’ en un portal grande y resultó que ya estaba rentado hace 1 mes.</p><footer>Experiencia compartida · disponibilidad</footer></blockquote>
+            </div>
           </div>
         </section>
-
-        {/* Footer */}
-        <footer className="border-t border-white/10 pt-10 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500 animate-fade-in-up delay-500">
-          <div className="flex items-center gap-3">
-            <SeRentaLogo
-              iconSize={28}
-              fontSize={15}
-              color="#6b7280"
-            />
-            <span className="text-gray-600">© {new Date().getFullYear()}</span>
-          </div>
-          <div className="mt-4 md:mt-0 flex flex-wrap justify-center gap-4">
-            <button
-              onClick={() => setIsTermsModalOpen(true)}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
-              Términos y Condiciones
-            </button>
-            <Link
-              href={appUrl}
-              target="_blank"
-              className="hover:text-white transition-colors"
-            >
-              Volver a la App ↗
-            </Link>
-          </div>
-        </footer>
+        <section className="wrap section guide" id="preguntas" aria-labelledby="preguntas-title">
+          <span className="eyebrow">Participar con responsabilidad</span>
+          <h2 id="preguntas-title">Preguntas frecuentes</h2>
+          <details><summary>¿Necesito una cuenta?</summary><p>Puedes probar la demostración sin cuenta. El piloto privado exige una cuenta invitada para acceder al mapa y contribuir. El acceso con Google sigue en preparación.</p></details>
+          <details><summary>¿Qué puedo publicar o corregir?</summary><p>Marca la ubicación aproximada de un letrero y añade el precio o una descripción. Puedes editar tus avisos; algunas correcciones requieren revisión. No incluyas teléfonos, rostros, documentos ni información personal.</p></details>
+          <details><summary>¿Qué pasa si un aviso es falso o está desactualizado?</summary><p>Selecciona la señal que corresponda a lo que observaste. Puedes cambiar o retirar tu voto. Los avisos caducan; si se alcanza el umbral de alertas, se retiran para revisión. Una alerta no es una acusación probada. Las decisiones se pueden apelar.</p></details>
+          <details><summary>¿Cómo llevo Se Renta en mi celular?</summary><p>Abre la aplicación desde tu navegador. En iPhone, usa Compartir y Agregar a inicio en Safari. En Android, abre el menú de Chrome y busca Agregar a pantalla de inicio si está disponible. La app está preparada para instalarse cuando el navegador lo permite; el mapa necesita internet. Las notificaciones push aún no están habilitadas.</p>{appUrl && <a className="text-link" href={appUrl}>Abrir la aplicación</a>}</details>
+          <details><summary>¿Cómo reporto un abuso o envío sugerencias?</summary><p>En el piloto, abre Mi comunidad y envía un comentario privado a moderación. Para una alerta sobre un aviso, utiliza los controles de ese aviso. Consulta también nuestra sección de contacto.</p>{appUrl && <a className="text-link" href={appUrl + "/#mi-comunidad"}>Ir a Mi comunidad</a>}</details>
+          <details><summary>¿Es un portal de renta o garantiza que no habrá fraude?</summary><p>No. Es una herramienta comunitaria de prevención. No intermediamos rentas, no cobramos depósitos ni garantizamos la veracidad o seguridad de un aviso. Antes de pagar, verifica el inmueble y a quien lo ofrece.</p></details>
+        </section>
+        <Contact email={contactEmail} />
+        <section className="wrap section end">
+          <span className="eyebrow">De la comunidad, para la comunidad</span>
+          <h2>Tu aportación puede proteger a otra persona.</h2>
+          <p>Estamos preparando el piloto en CDMX. Conoce cómo ayudar a prevenir engaños sin acusar a nadie sin evidencia.</p>
+          <a className="button primary" href={appUrl || "#demo"}>{appUrl ? "Entrar al piloto" : "Descubre cómo ayudar"}</a>
+        </section>
       </main>
-
-      {/* Floating Action Button */}
-      <div className="fixed bottom-6 right-6 md:bottom-10 md:right-10 z-[100] pointer-events-none">
-        <Link
-          href={appUrl}
-          target="_blank"
-          className="pointer-events-auto px-6 md:px-8 py-3 md:py-4 bg-white text-black font-bold text-base md:text-md rounded-full shadow-[0_0_40px_rgba(255,255,255,0.2)] hover:shadow-[0_0_60px_rgba(255,255,255,0.4)] hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 backdrop-blur-sm"
-        >
-          Abrir Mapa 📍
-        </Link>
-      </div>
-
-      {/* Contact Modal */}
-      <ContactModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
-
-      {/* Install Modal */}
-      <InstallModal
-        isOpen={isInstallModalOpen}
-        onClose={() => setIsInstallModalOpen(false)}
-      />
-
-      {/* Terms Modal */}
-      <TermsModal
-        isOpen={isTermsModalOpen}
-        onClose={() => setIsTermsModalOpen(false)}
-      />
-    </div>
+      <footer className="site-footer wrap"><a className="brand" href="#inicio"><SeRentaIcon size={30} color="#eac565" /> Se Renta.</a><span>De la comunidad, para la comunidad · The Nexus</span><div className="footer-links"><a href="#inquilinos">Guía para inquilinos</a><a href="#preguntas">Preguntas frecuentes</a><a href="#contacto">Contacto</a><a href="/terminos">Términos (borrador)</a><a href="/privacidad">Privacidad (borrador)</a>{appUrl && <a href={appUrl}>Abrir app</a>}</div></footer>
+    </>
   );
 }

@@ -1,49 +1,14 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
-import { ToastContainer } from "react-toastify";
-import UpdateModal from "@/components/UpdateModal";
-import "react-toastify/dist/ReactToastify.css";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadata: Metadata = {
-  title: "SE RENTA | Mapa Comunitario",
+export const metadata = {
+  robots: { index: false, follow: false },
+  title: "Se Renta | Prevención comunitaria de fraudes de renta",
   description:
-    "Encuentra opciones reales, activas y validadas por la comunidad.",
+    "De la comunidad, para la comunidad. Compartimos observaciones y señales de riesgo para ayudar a prevenir fraudes de renta.",
 };
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body
-        className={`${inter.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-        <UpdateModal />
-        <ToastContainer
-          theme="dark"
-          position="bottom-right"
-        />
-      </body>
+    <html lang="es-MX">
+      <body>{children}<footer aria-label="Información de versión" style={{ textAlign: "center", padding: "16px", fontSize: "12px", color: "#52635c", background: "#f5f4ee" }}>Se Renta · v2.0.0-beta · Commit: {process.env.BUILD_REVISION} · {process.env.VERCEL_ENV === "production" ? "Producción" : "Pruebas"}</footer></body>
     </html>
   );
 }
